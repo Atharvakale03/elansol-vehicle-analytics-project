@@ -1,0 +1,28 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: vehicle_analytics
+      POSTGRES_USER: vehicle_user
+      POSTGRES_PASSWORD: vehicle_pass_change_me
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vehicle_user -d vehicle_analytics"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  mediamtx:
+    image: bluenviron/mediamtx:1.11.3
+    ports: ["8554:8554", "8888:8888", "8889:8889", "8189:8189/udp"]
+    volumes: ["./mediamtx/mediamtx.yml:/mediamtx.yml:ro"]
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://vehicle_user:vehicle_pass_change_me@postgres:5432/vehicle_analytics
+      CORS_ORIGINS: http://localhost:5173
+    ports: ["8000:8000"]
+    depends_on:
+      postgres: {condition: service_healthy}
+volumes:
+  pgdata:
