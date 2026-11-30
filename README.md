@@ -182,11 +182,4 @@ docker-compose.yml       PostgreSQL + API + MediaMTX
 - The dashboard currently uses 2-second polling; WebSocket/SSE can replace polling for lower latency.
 - HLS is exposed by MediaMTX; the dashboard currently focuses on analytics and does not embed the optional live player.
 
-## Assignment walkthrough checklist
 
-1. Introduce yourself and explain the four objectives.
-2. Show the architecture diagram above.
-3. Walk through `make_pipeline`, `tracker_probe`, the tracker-ID crossing condition, colour metadata/fallback, and asynchronous API queue.
-4. Show MediaMTX receiving an FFmpeg RTSP stream, then show DeepStream on a supported NVIDIA system.
-5. Show PostgreSQL records through the API and the React dashboard updating.
-6. If only the synthetic demo is available on your laptop, explicitly label it as UI/API demo and explain that actual DeepStream inference is run on the NVIDIA host.
